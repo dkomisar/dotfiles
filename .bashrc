@@ -4,8 +4,8 @@ __git_branch() {
   b=$(git symbolic-ref --short -q HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null) || return
   printf ' (%s)' "$b"
 }
-PS1="\n\[\e[1;36m\]┌──❨ \[\e[1;32m\]\u\[\e[1;34m\]@\h \[\e[1;35m\]\w\[\e[1;33m\]\$(__git_branch) \[\e[1;36m\]❩\n└───► \[\e[0m\]"
-PS2="\[\e[1;36m\]├───► \[\e[0m\]"
+export PS1="\n\[\e[1;36m\]┌──❨ \[\e[1;32m\]\u\[\e[1;34m\]@\h \[\e[1;35m\]\w\[\e[1;33m\]\$(__git_branch) \[\e[1;36m\]❩\n└───► \[\e[0m\]"
+export PS2="\[\e[1;36m\]├───► \[\e[0m\]"
 
 # PATH setup
 if [[ `uname` == Darwin ]]; then
